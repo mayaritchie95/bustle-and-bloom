@@ -5,6 +5,30 @@
     m.addEventListener('click',function(){set(m.getAttribute('aria-expanded')!=='true')});
     d.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus()}});
   }
+  // Hero slider: photos change, headline stays. Extra photos load after the page does.
+  var H=d.querySelector('.hero.home'),tp=d.getElementById('hs');
+  if(H&&tp){
+    var B=[].slice.call(H.querySelectorAll('.hb')),P=H.querySelector('.hp'),cur=0,T=0,left=0,t0=0,D=6500,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var S=function(){return [].slice.call(H.querySelectorAll('picture'))};
+    var mount=function(){if(tp){tp.parentNode.insertBefore(tp.content.cloneNode(true),tp);tp.remove();tp=null;S().forEach(function(x,i){if(i!==cur)x.setAttribute('aria-hidden','true')})}};
+    var stop=function(){clearTimeout(T)};
+    var run=function(ms){stop();if(H.classList.contains('play')&&!H.classList.contains('hold')){left=ms;t0=Date.now();T=setTimeout(function(){show(cur+1)},ms)}};
+    var show=function(n){mount();var s=S();n=(n+s.length)%s.length;
+      var im=s[n].querySelector('img'),go=function(){
+        cur=n;s.forEach(function(x,i){x.classList.toggle('on',i===n);if(i===n)x.removeAttribute('aria-hidden');else x.setAttribute('aria-hidden','true')});
+        B.forEach(function(b,i){b.setAttribute('aria-pressed',i===n)});left=D;run(D)};
+      stop();im.loading='eager';if(im.complete&&im.naturalWidth)go();else{im.onload=go;im.onerror=function(){left=D;run(D)}}};
+    var play=function(on){H.classList.toggle('play',on);P.setAttribute('aria-label',on?'Pause slideshow':'Play slideshow');if(on)run(D);else stop()};
+    var hold=function(on){if(on===H.classList.contains('hold'))return;H.classList.toggle('hold',on);if(on){stop();left=Math.max(800,left-(Date.now()-t0))}else run(left||D)};
+    B.forEach(function(b,i){b.addEventListener('click',function(){play(false);show(i)})});
+    P.addEventListener('click',function(){play(!H.classList.contains('play'))});
+    d.addEventListener('visibilitychange',function(){hold(d.hidden)});
+    var x0=null;
+    H.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    H.addEventListener('touchend',function(e){if(x0===null)return;var m=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(m)>50){play(false);show(cur+(m<0?1:-1))}},{passive:true});
+    var begin=function(){mount();play(!still)};
+    if(d.readyState==='complete')begin();else window.addEventListener('load',begin);
+  }
   d.querySelectorAll('.ba').forEach(function(b){
     var r=b.querySelector('input');
     var f=function(){b.style.setProperty('--p',r.value+'%');r.setAttribute('aria-valuetext',r.value+' percent snow season, '+(100-r.value)+' percent growing season')};
