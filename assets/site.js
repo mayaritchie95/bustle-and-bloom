@@ -5,6 +5,7 @@
     m.addEventListener('click',function(){set(m.getAttribute('aria-expanded')!=='true')});
     d.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus()}});
   }
+  var init=function(){
   // Hero slider: photos change, headline stays. Extra photos load after the page does.
   var H=d.querySelector('.hero.home'),tp=d.getElementById('hs');
   if(H&&tp){
@@ -12,7 +13,7 @@
     var S=function(){return [].slice.call(H.querySelectorAll('picture'))};
     var mount=function(){if(tp){tp.parentNode.insertBefore(tp.content.cloneNode(true),tp);tp.remove();tp=null;S().forEach(function(x,i){if(i!==cur)x.setAttribute('aria-hidden','true')})}};
     var stop=function(){clearTimeout(T)};
-    var run=function(ms){stop();if(H.classList.contains('play')&&!H.classList.contains('hold')){left=ms;t0=Date.now();T=setTimeout(function(){show(cur+1)},ms)}};
+    var run=function(ms){stop();if(H.isConnected&&H.classList.contains('play')&&!H.classList.contains('hold')){left=ms;t0=Date.now();T=setTimeout(function(){show(cur+1)},ms)}};
     var show=function(n){mount();var s=S();n=(n+s.length)%s.length;
       var im=s[n].querySelector('img'),go=function(){
         cur=n;s.forEach(function(x,i){x.classList.toggle('on',i===n);if(i===n)x.removeAttribute('aria-hidden');else x.setAttribute('aria-hidden','true')});
@@ -60,4 +61,8 @@
     };
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'400px'});io.observe(j)}else go();
   }
+  };
+  window.bbInit=init;init();
+  if(m&&n)window.bbMenu=function(){set(false)};
+  if(location.protocol==='file:')d.querySelectorAll('a[href]').forEach(function(x){var v=x.getAttribute('href');if(v==='./')x.setAttribute('href','index.html');else if(/^[a-z0-9-]+$/.test(v))x.setAttribute('href',v+'.html')});
 })();
