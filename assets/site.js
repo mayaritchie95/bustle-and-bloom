@@ -52,7 +52,9 @@
       var id=j.getAttribute('data-jobber'),h='https://d3ey4dbjkt2f6s.cloudfront.net/assets/',l=d.createElement('link'),s=d.createElement('script'),box=d.createElement('div');
       box.id=id;j.appendChild(box);
       l.rel='stylesheet';l.href=h+'external/work_request_embed.css';d.head.appendChild(l);
-      new MutationObserver(function(){var f=box.querySelector('iframe');if(f){f.title='Quote request form (Jobber)';var x=j.parentNode.querySelector('[data-fallback]');if(x)x.hidden=true}}).observe(box,{childList:true,subtree:true});
+      new MutationObserver(function(){var f=box.querySelector('iframe');if(f)f.title='Quote request form (Jobber)'}).observe(box,{childList:true,subtree:true});
+      // Jobber posts its height: 40px while blank, then the real size. Keep the button up until the form is really there.
+      window.addEventListener('message',function(e){if(e.origin==='https://clienthub.getjobber.com'&&parseInt(e.data,10)>200){var x=j.parentNode.querySelector('[data-fallback]');if(x)x.hidden=true}});
       s.src=h+'static_link/work_request_embed_snippet.js';
       s.setAttribute('clienthub_id',id);
       s.setAttribute('form_url','https://clienthub.getjobber.com/client_hubs/'+id+'/public/work_request/embedded_work_request_form');
