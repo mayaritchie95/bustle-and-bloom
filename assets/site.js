@@ -18,7 +18,11 @@
     x.addEventListener('keydown',function(e){if(e.key==='Escape'&&x.classList.contains('open')){e.stopPropagation();dd(x,false);b.focus()}});
   });
   d.addEventListener('click',function(e){if(wide.matches&&!(e.target.closest&&e.target.closest('.dd')))shut()});
+  // Small screens: the hero form stays folded until a "Request a Quote" button asks for it.
+  var unfold=function(){var x=d.querySelector('.hero.home');if(x)x.classList.add('form-open')};
+  window.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href="#lead"]'))unfold()},true);
   var init=function(){
+  if(location.hash==='#lead')unfold();
   // Hero slider: photos change, headline stays. Extra photos load after the page does.
   var H=d.querySelector('.hero.home'),tp=d.getElementById('hs');
   if(H&&tp){
