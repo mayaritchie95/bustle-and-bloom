@@ -5,6 +5,19 @@
     m.addEventListener('click',function(){set(m.getAttribute('aria-expanded')!=='true')});
     d.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus()}});
   }
+  // Menus under Services and Service Areas: hover with a mouse, or use the arrow button.
+  var DD=[].slice.call(d.querySelectorAll('.dd')),wide=matchMedia('(min-width:1061px)');
+  var dd=function(x,o){x.classList.toggle('open',o);x.querySelector('button').setAttribute('aria-expanded',o)};
+  var shut=function(k){DD.forEach(function(x){if(x!==k)dd(x,false)})};
+  DD.forEach(function(x){
+    var b=x.querySelector('button'),t=0;
+    b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';shut(x);dd(x,o)});
+    x.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&wide.matches){clearTimeout(t);shut(x);dd(x,true)}});
+    x.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&wide.matches)t=setTimeout(function(){dd(x,false)},180)});
+    x.addEventListener('focusout',function(e){if(wide.matches&&e.relatedTarget&&!x.contains(e.relatedTarget))dd(x,false)});
+    x.addEventListener('keydown',function(e){if(e.key==='Escape'&&x.classList.contains('open')){e.stopPropagation();dd(x,false);b.focus()}});
+  });
+  d.addEventListener('click',function(e){if(wide.matches&&!(e.target.closest&&e.target.closest('.dd')))shut()});
   var init=function(){
   // Hero slider: photos change, headline stays. Extra photos load after the page does.
   var H=d.querySelector('.hero.home'),tp=d.getElementById('hs');
@@ -36,35 +49,30 @@
     r.addEventListener('input',f);f();
   });
   // Service-area check. Runs in the browser only: nothing typed here is sent anywhere.
-  var A={Etobicoke:'M8V M8W M8X M8Y M8Z M9A M9B M9C M9P M9R M9V M9W',Mississauga:'L4T L4V L4W L4X L4Y L4Z L5A L5B L5C L5E L5G L5H L5J L5K L5L L5M L5N L5P L5R L5S L5T L5V L5W',Oakville:'L6H L6J L6K L6L L6M',Burlington:'L7L L7M L7N L7P L7R L7S L7T',Milton:'L9T L9E',Georgetown:'L7G',Dundas:'L9H',Freelton:'',Hamilton:'L8E L8G L8H L8J L8K L8L L8M L8N L8P L8R L8S L8T L8V L8W L9A L9B L9C','North York':'M2H M2J M2K M2L M2M M2N M2P M2R M3A M3B M3C M3H M3J M3K M3L M3M M3N M4A M5M M6A M6B M6L M9L M9M'};
+  var A={Etobicoke:'M8V M8W M8X M8Y M8Z M9A M9B M9C M9P M9R M9V M9W',Mississauga:'L4T L4V L4W L4X L4Y L4Z L5A L5B L5C L5E L5G L5H L5J L5K L5L L5M L5N L5P L5R L5S L5T L5V L5W',Oakville:'L6H L6J L6K L6L L6M',Milton:'L9T L9E',Georgetown:'L7G',Freelton:'',Hamilton:'L8E L8G L8H L8J L8K L8L L8M L8N L8P L8R L8S L8T L8V L8W L9A L9B L9C','North York':'M2H M2J M2K M2L M2M M2N M2P M2R M3A M3B M3C M3H M3J M3K M3L M3M M3N M4A M5M M6A M6B M6L M9L M9M'};
   var c=d.getElementById('cover');
   if(c)c.addEventListener('submit',function(e){
     e.preventDefault();
     var o=d.getElementById('cover-out'),v=c.elements.area.value.trim(),u=v.toUpperCase().replace(/\s+/g,' '),p=u.replace(/\s/g,'').slice(0,3),hit='';
     if(!v){o.textContent='Type a city or the first three characters of a postal code.';c.elements.area.focus();return}
     Object.keys(A).forEach(function(k){if(u===k.toUpperCase()||(p.length===3&&A[k].split(' ').indexOf(p)>-1))hit=k});
-    o.textContent=!hit?'That one is not on our regular routes. Call (437) 836-1341 and we will tell you if we can help.':hit==='North York'?'Yes for spring and summer grounds work in North York. Our winter snow routes do not run there.':'Yes, we cover '+hit+' for grounds maintenance and for snow and ice. Request a quote to get started.';
+    o.textContent=!hit?'That one is not on our regular routes. Call (437) 836-1341 and we will tell you if we can help.':hit==='North York'?'Yes, we landscape in North York in spring and summer. We do not plow snow there.':'Yes, we cover '+hit+' for landscaping, and for commercial snow removal. Request a quote to get started.';
   });
-  // Jobber request form: loaded only when it is about to scroll into view.
-  var j=d.querySelector('[data-jobber]');
-  if(j){
+  // LMN lead form: placed after the page has loaded, so it never slows the first view. The button stays until it is there.
+  [].slice.call(d.querySelectorAll('[data-lead]')).forEach(function(b){
     var go=function(){
-      var id=j.getAttribute('data-jobber'),h='https://d3ey4dbjkt2f6s.cloudfront.net/assets/',l=d.createElement('link'),s=d.createElement('script'),box=d.createElement('div');
-      box.id=id;j.appendChild(box);
-      l.rel='stylesheet';l.href=h+'external/work_request_embed.css';d.head.appendChild(l);
-      new MutationObserver(function(){var f=box.querySelector('iframe');if(f)f.title='Quote request form (Jobber)'}).observe(box,{childList:true,subtree:true});
-      // Jobber posts its height: 40px while blank, then the real size. Keep the button up until the form is really there.
-      window.addEventListener('message',function(e){if(e.origin==='https://clienthub.getjobber.com'&&parseInt(e.data,10)>200){var x=j.parentNode.querySelector('[data-fallback]');if(x)x.hidden=true}});
-      s.src=h+'static_link/work_request_embed_snippet.js';
-      s.setAttribute('clienthub_id',id);
-      s.setAttribute('form_url','https://clienthub.getjobber.com/client_hubs/'+id+'/public/work_request/embedded_work_request_form');
-      s.onerror=function(){box.remove()};
-      d.body.appendChild(s);
+      var f=d.createElement('iframe'),x=b.querySelector('[data-fallback]');
+      f.title='Request service form';f.className='lead-if';
+      f.onload=function(){f.classList.add('ok');if(x)x.hidden=true};
+      f.src=b.getAttribute('data-lead');b.appendChild(f);
     };
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'400px'});io.observe(j)}else go();
-  }
+    var arm=function(){
+      if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'500px'});io.observe(b)}else go();
+    };
+    if(d.readyState==='complete')arm();else window.addEventListener('load',arm);
+  });
   };
   window.bbInit=init;init();
-  if(m&&n)window.bbMenu=function(){set(false)};
+  if(m&&n)window.bbMenu=function(){set(false);shut()};
   if(location.protocol==='file:')d.querySelectorAll('a[href]').forEach(function(x){var v=x.getAttribute('href');if(v==='./')x.setAttribute('href','index.html');else if(/^[a-z0-9-]+$/.test(v))x.setAttribute('href',v+'.html')});
 })();
