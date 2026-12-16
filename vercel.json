@@ -25,37 +25,82 @@
     },
     {
       "source": "/lawn-service-toronto-ontario",
-      "destination": "/residential-landscaping",
+      "destination": "/lawn-grounds-maintenance",
       "permanent": true
     },
     {
       "source": "/residential-landscape-design-installation",
-      "destination": "/residential-landscaping",
+      "destination": "/landscape-design-installation",
       "permanent": true
     },
     {
       "source": "/residential-flower-garden-maintenance",
-      "destination": "/residential-landscaping",
+      "destination": "/flower-garden-maintenance",
       "permanent": true
     },
     {
       "source": "/residential-tree-shrub-mulching",
-      "destination": "/residential-landscaping",
+      "destination": "/tree-shrub-mulch-care",
+      "permanent": true
+    },
+    {
+      "source": "/snow-removal-services",
+      "destination": "/commercial-snow-ice-removal",
       "permanent": true
     },
     {
       "source": "/mississauga-summer",
-      "destination": "/commercial-landscaping-mississauga",
+      "destination": "/landscaping-mississauga",
       "permanent": true
     },
     {
       "source": "/oakville-summer",
-      "destination": "/commercial-landscaping-oakville",
+      "destination": "/landscaping-oakville",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/t/tou-and-privacy",
       "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-lawn-ground-maintenance",
+      "destination": "/lawn-grounds-maintenance",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-flower-garden-maintenance",
+      "destination": "/flower-garden-maintenance",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-tree-shrubs-mulch",
+      "destination": "/tree-shrub-mulch-care",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-landscape-design-installation",
+      "destination": "/landscape-design-installation",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-landscaping-etobicoke",
+      "destination": "/landscaping-etobicoke",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-landscaping-mississauga",
+      "destination": "/landscaping-mississauga",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-landscaping-oakville",
+      "destination": "/landscaping-oakville",
       "permanent": true
     }
   ],
