@@ -1,0 +1,32 @@
+Options -MultiViews
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://www.bustleandbloomlandscape.ca%{REQUEST_URI} [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+RewriteRule ^landscaping-company-toronto-ontario/?$ /about [R=301,L]
+RewriteRule ^landscaping-service-toronto-ontario/?$ /about [R=301,L]
+RewriteRule ^landscape-lawn-service-estimate/?$ /contact [R=301,L]
+RewriteRule ^landscaping-blog/?$ /blog [R=301,L]
+RewriteRule ^lawn-service-toronto-ontario/?$ /lawn-grounds-maintenance [R=301,L]
+RewriteRule ^residential-landscape-design-installation/?$ /landscape-design-installation [R=301,L]
+RewriteRule ^residential-flower-garden-maintenance/?$ /flower-garden-maintenance [R=301,L]
+RewriteRule ^residential-tree-shrub-mulching/?$ /tree-shrub-mulch-care [R=301,L]
+RewriteRule ^snow-removal-services/?$ /commercial-snow-ice-removal [R=301,L]
+RewriteRule ^mississauga-summer/?$ /landscaping-mississauga [R=301,L]
+RewriteRule ^oakville-summer/?$ /landscaping-oakville [R=301,L]
+RewriteRule ^testimonials/?$ / [R=301,L]
+RewriteRule ^t/tou-and-privacy/?$ /privacy-policy [R=301,L]
+RewriteRule ^commercial-lawn-ground-maintenance/?$ /lawn-grounds-maintenance [R=301,L]
+RewriteRule ^commercial-flower-garden-maintenance/?$ /flower-garden-maintenance [R=301,L]
+RewriteRule ^commercial-tree-shrubs-mulch/?$ /tree-shrub-mulch-care [R=301,L]
+RewriteRule ^commercial-landscape-design-installation/?$ /landscape-design-installation [R=301,L]
+RewriteRule ^commercial-landscaping-etobicoke/?$ /landscaping-etobicoke [R=301,L]
+RewriteRule ^commercial-landscaping-mississauga/?$ /landscaping-mississauga [R=301,L]
+RewriteRule ^commercial-landscaping-oakville/?$ /landscaping-oakville [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+AddType image/webp .webp
+AddType font/woff2 .woff2
