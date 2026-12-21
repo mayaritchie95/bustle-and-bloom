@@ -340,3 +340,30 @@ details p{color:var(--muted);padding:0 48px 26px 0}
 .hero.home::after{background:linear-gradient(90deg,rgba(13,22,40,.8) 0,rgba(13,22,40,.72) 44%,rgba(13,22,40,.12) 72%),linear-gradient(180deg,rgba(13,22,40,.4) 0,rgba(13,22,40,.16) 22%,rgba(13,22,40,.3) 45%,rgba(13,22,40,.85) 88%)}
 }
 @media (max-width:960px){.js .hero.home .hr{display:none}.js .hero.home.form-open .hr{display:block;scroll-margin-top:90px}.js .hero.home:not(.form-open){gap:0;padding-bottom:28px}}
+/* hero sized for the longer LMN form (943px at 607 wide) */
+.lead-if{height:1180px}
+@container (max-width:400px){.lead-if{height:1320px}}
+@container (min-width:601px){.lead-if{height:960px}}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 28px;color:#dfe7ef;font-size:15px}.trust b{color:#fff;font-weight:600;font-size:20px;margin-right:6px}
+@media (min-width:961px){
+.hero.home{grid-template-columns:minmax(0,1fr) 486px;gap:44px;min-height:0;align-items:stretch}
+.hr{width:486px;align-self:center}
+.hero [data-lead]{height:768px}
+.hero [data-lead] .lead-if{width:607px;height:960px;transform:scale(.8)}
+.hero.home .foot{padding-top:120px}
+}
+@media (min-width:1181px){
+.hero.home{grid-template-columns:minmax(0,1fr) 522px;gap:64px;padding:36px 40px 36px 48px}
+.hr{width:522px}
+.hero [data-lead]{height:826px}
+.hero [data-lead] .lead-if{transform:scale(.86)}
+}
+@media (max-width:620px){.trust{gap:8px 18px;font-size:14px}.trust b{font-size:18px}}
+/* Truly Gold program */
+.gold{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:48px 72px;align-items:start}
+.gold ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gold li{display:flex;gap:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px}
+.gold li>b{flex:0 0 40px;height:40px;border-radius:50%;background:var(--accent);color:#16243d;display:grid;place-items:center;font-size:17px;font-weight:600}
+.gold h3{font-size:18px;color:#fff;margin:2px 0 6px}.gold li p{color:#c9d4df;font-size:15px;margin:0}
+@media (max-width:960px){.gold{grid-template-columns:1fr}}
+@media (max-width:600px){.gold ul{grid-template-columns:1fr}}

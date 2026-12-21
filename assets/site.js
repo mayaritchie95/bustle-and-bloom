@@ -53,14 +53,15 @@
     r.addEventListener('input',f);f();
   });
   // Service-area check. Runs in the browser only: nothing typed here is sent anywhere.
-  var A={Etobicoke:'M8V M8W M8X M8Y M8Z M9A M9B M9C M9P M9R M9V M9W',Mississauga:'L4T L4V L4W L4X L4Y L4Z L5A L5B L5C L5E L5G L5H L5J L5K L5L L5M L5N L5P L5R L5S L5T L5V L5W',Oakville:'L6H L6J L6K L6L L6M',Milton:'L9T L9E',Georgetown:'L7G',Freelton:'',Hamilton:'L8E L8G L8H L8J L8K L8L L8M L8N L8P L8R L8S L8T L8V L8W L9A L9B L9C','North York':'M2H M2J M2K M2L M2M M2N M2P M2R M3A M3B M3C M3H M3J M3K M3L M3M M3N M4A M5M M6A M6B M6L M9L M9M'};
+  var A={Etobicoke:'M8V M8W M8X M8Y M8Z M9A M9B M9C M9P M9R M9V M9W',Mississauga:'L4T L4V L4W L4X L4Y L4Z L5A L5B L5C L5E L5G L5H L5J L5K L5L L5M L5N L5P L5R L5S L5T L5V L5W',Oakville:'L6H L6J L6K L6L L6M',Milton:'L9T L9E L0P',Georgetown:'L7G',Hamilton:'L8E L8G L8H L8J L8K L8L L8M L8N L8P L8R L8S L8T L8V L8W L9A L9B L9C','North York':'M2H M2J M2K M2L M2M M2N M2P M2R M3A M3B M3C M3H M3J M3K M3L M3M M3N M4A M5M M6A M6B M6L M9L M9M'};
   var c=d.getElementById('cover');
   if(c)c.addEventListener('submit',function(e){
     e.preventDefault();
     var o=d.getElementById('cover-out'),v=c.elements.area.value.trim(),u=v.toUpperCase().replace(/\s+/g,' '),p=u.replace(/\s/g,'').slice(0,3),hit='';
     if(!v){o.textContent='Type a city or the first three characters of a postal code.';c.elements.area.focus();return}
+    var AL={CAMPBELLVILLE:'Milton'};if(AL[u])hit=AL[u];
     Object.keys(A).forEach(function(k){if(u===k.toUpperCase()||(p.length===3&&A[k].split(' ').indexOf(p)>-1))hit=k});
-    o.textContent=!hit?'That one is not on our regular routes. Call (437) 836-1341 and we will tell you if we can help.':hit==='North York'?'Yes, we landscape in North York in spring and summer. We do not plow snow there.':'Yes, we cover '+hit+' for landscaping, and for commercial snow removal. Request a quote to get started.';
+    o.textContent=!hit?'That one is not on our regular routes. Call (437) 836-1341 and we will tell you if we can help.':hit==='North York'?'Yes, we landscape in North York from spring through fall. We do not work there in winter.':(u.indexOf('CAMPBELLVILLE')>-1||p==='L0P'?'Yes, Campbellville and rural Milton are covered. We serve Milton':'Yes, we cover '+hit)+' for landscaping, and for commercial snow removal. Request a quote to get started.';
   });
   // LMN lead form: placed after the page has loaded, so it never slows the first view. The button stays until it is there.
   [].slice.call(d.querySelectorAll('[data-lead]')).forEach(function(b){
