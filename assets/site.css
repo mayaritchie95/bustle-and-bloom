@@ -367,3 +367,17 @@ details p{color:var(--muted);padding:0 48px 26px 0}
 .gold h3{font-size:18px;color:#fff;margin:2px 0 6px}.gold li p{color:#c9d4df;font-size:15px;margin:0}
 @media (max-width:960px){.gold{grid-template-columns:1fr}}
 @media (max-width:600px){.gold ul{grid-template-columns:1fr}}
+/* hero reads top-down beside the form: label, headline, copy, proof, actions; photo controls at the bottom */
+@media (min-width:961px){
+.hero.home{align-items:start}
+.hero.home .hl{min-height:100%;align-self:stretch;justify-content:flex-start;padding-top:8px}
+.hero.home .foot{margin-top:0;padding-top:36px}
+.hero.home h1{font-size:clamp(44px,4.4vw,64px)}
+.hero.home .foot p{max-width:40ch}
+.hero.home .hs{margin-top:auto;padding-top:32px}
+.hr{align-self:start}
+.hero.home .st{display:none}
+.hero.home::after{background:linear-gradient(90deg,rgba(13,22,40,.82) 0,rgba(13,22,40,.74) 46%,rgba(13,22,40,.2) 74%),linear-gradient(180deg,rgba(13,22,40,.45) 0,rgba(13,22,40,.25) 40%,rgba(13,22,40,.7) 100%)}
+}
+@media (max-width:960px){.hero .dk{display:none}}
+.hero.home .btns{flex-wrap:wrap;gap:12px}
